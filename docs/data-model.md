@@ -1,3 +1,81 @@
+# Deck Data Model
+
+본 문서는 baboopro에서 사용하는
+스노우보드 데크 데이터 모델 정의를 설명합니다.
+
+---
+
+## Purpose
+
+데크 추천을 위해서는 단순한 상품 정보가 아닌,
+라이딩 성향과 직접적으로 연결되는 스펙 구조가 필요합니다.
+
+본 데이터 모델은
+- 취향 기반 검색
+- 추천 점수 계산
+- 확장 가능한 추천 로직
+을 고려하여 설계되었습니다.
+
+---
+
+## Core Fields
+
+### Basic Information
+| Field | Description |
+|------|------------|
+| id | 데크 고유 ID |
+| brand | 브랜드명 |
+| model | 모델명 |
+| season | 시즌 연식 (예: 24-25) |
+| price_jpy | 일본 판매가 (엔화) |
+
+---
+
+### Riding Characteristics
+| Field | Description |
+|------|------------|
+| riding_style | 파크 / 올마운틴 / 파우더 |
+| shape | 트윈 / 디렉셔널 / 디렉셔널 트윈 |
+| bend | 캠버 / 록커 / 하이브리드 |
+| flex | 플렉스 강도 (1~10) |
+
+---
+
+### Size & Fit
+| Field | Description |
+|------|------------|
+| length_cm | 데크 길이 (cm) |
+| recommended_weight | 권장 체중 범위 |
+
+---
+
+### Preference Tags
+| Field | Description |
+|------|------------|
+| color_tags | 컬러/그래픽 취향 태그 |
+| skill_level | 초보 / 중급 / 상급 |
+
+---
+
+## Example (JSON)
+
+```json
+{
+  "id": "deck_001",
+  "brand": "FNTC",
+  "model": "TNT",
+  "season": "24-25",
+  "price_jpy": 31900,
+  "riding_style": "park",
+  "shape": "twin",
+  "bend": "camber",
+  "flex": 5,
+  "length_cm": 151,
+  "recommended_weight": "55-75kg",
+  "color_tags": ["black", "green"],
+  "skill_level": "beginner"
+}
+
 ## Performance Radar Scores
 
 일부 스노우보드 브랜드는 데크의 성향을
